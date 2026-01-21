@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wine Cultivar Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Wine Cultivar Predictor</h1>
+            <p>Enter the chemical properties of the wine to predict its origin.</p>
+        </header>
+
+        <main>
+            <form method="POST" action="/">
+                <div class="form-group">
+                    <label for="alcohol">Alcohol</label>
+                    <input type="number" step="any" id="alcohol" name="alcohol" required placeholder="e.g. 13.5">
+                </div>
+
+                <div class="form-group">
+                    <label for="flavanoids">Flavanoids</label>
+                    <input type="number" step="any" id="flavanoids" name="flavanoids" required placeholder="e.g. 2.0">
+                </div>
+
+                <div class="form-group">
+                    <label for="color_intensity">Color Intensity</label>
+                    <input type="number" step="any" id="color_intensity" name="color_intensity" required placeholder="e.g. 4.5">
+                </div>
+
+                <div class="form-group">
+                    <label for="hue">Hue</label>
+                    <input type="number" step="any" id="hue" name="hue" required placeholder="e.g. 1.0">
+                </div>
+
+                <div class="form-group">
+                    <label for="proline">Proline</label>
+                    <input type="number" step="any" id="proline" name="proline" required placeholder="e.g. 750">
+                </div>
+
+                <div class="form-group">
+                    <label for="magnesium">Magnesium</label>
+                    <input type="number" step="any" id="magnesium" name="magnesium" required placeholder="e.g. 100">
+                </div>
+
+                <button type="submit">Predict Cultivar</button>
+            </form>
+
+            {% if prediction %}
+            <div class="result {% if 'Error' in prediction %}error{% endif %}">
+                <h2>Prediction Result</h2>
+                <p class="prediction-text">{{ prediction }}</p>
+            </div>
+            {% endif %}
+        </main>
+
+        <footer>
+            <p>&copy; 2026 Wine Cultivar Project | Ekundayo Prosper</p>
+        </footer>
+    </div>
+</body>
+</html>
